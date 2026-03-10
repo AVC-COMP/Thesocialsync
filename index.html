@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheSocialSync | Social Media Management Agency</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #1a4d2e;
+            --light-green: #2d6a4f;
+            --accent-gold: #d4a574;
+            --cream: #f5f5dc;
+            --white: #ffffff;
+            --dark: #0f2818;
+            --whatsapp: #25D366;
+            --instagram: #E4405F;
+            --tiktok: #00f2ea;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-green);
+            color: var(--white);
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        /* 3D Animated Background */
+        .bg-3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.1), rgba(255,255,255,0.05));
+            animation: float3d 15s ease-in-out infinite;
+            transform-style: preserve-3d;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            right: -50px;
+            animation-delay: -5s;
+        }
+
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float3d {
+            0%, 100% {
+                transform: translateZ(0) rotateX(0deg) rotateY(0deg) translateY(0);
+            }
+            25% {
+                transform: translateZ(50px) rotateX(10deg) rotateY(10deg) translateY(-20px);
+            }
+            50% {
+                transform: translateZ(0) rotateX(0deg) rotateY(20deg) translateY(0);
+            }
+            75% {
+                transform: translateZ(-50px) rotateX(-10deg) rotateY(10deg) translateY(20px);
+            }
+        }
+
+        /* Navigation with 3D effect */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(26, 77, 46, 0.95);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        nav.scrolled {
+            padding: 1rem 5%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            transform: translateZ(20px);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .logo:hover {
+            transform: translateZ(30px) rotateY(5deg);
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.95rem;
+            position: relative;
+            transition: all 0.3s ease;
+            display: block;
+            transform-style: preserve-3d;
+        }
+
+        .nav-links a:hover {
+            transform: translateZ(20px) scale(1.1);
+            color: var(--accent-gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
+            transform: translateZ(-10px);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            transform-style: preserve-3d;
+        }
+
+        .mobile-menu:hover {
+            transform: translateZ(20px);
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section with 3D */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+            animation: fadeInUp 1s ease;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) translateZ(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) translateZ(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            transform-style: preserve-3d;
+        }
+
+        .hero h1 .script {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 400;
+            display: block;
+            color: var(--accent-gold);
+            transform: rotate(-2deg) translateZ(50px);
+            margin-top: 0.5rem;
+            text-shadow: 0 10px 30px rgba(212, 165, 116, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 2rem;
+            max-width: 500px;
+            line-height: 1.6;
+            transform: translateZ(30px);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--accent-gold);
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--accent-gold);
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--accent-gold);
+            transform: translateY(-5px) translateZ(30px) rotateX(10deg);
+            box-shadow: 0 20px 40px rgba(212, 165, 116, 0.4);
+        }
+
+        /* 3D Phone Mockup */
+        .phone-mockup {
+            position: absolute;
+            right: 10%;
+            top: 50%;
+            transform: translateY(-50%) perspective(1000px) rotateY(-15deg) rotateX(5deg);
+            width: 320px;
+            height: 650px;
+            background: linear-gradient(135deg, #2a2a2a, #000);
+            border-radius: 40px;
+            padding: 12px;
+            box-shadow: 
+                -20px 20px 60px rgba(0,0,0,0.5),
+                0 0 0 2px rgba(255,255,255,0.1),
+                inset 0 0 20px rgba(255,255,255,0.1);
+            animation: phoneFloat 6s ease-in-out infinite;
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+
+        .phone-mockup:hover {
+            transform: translateY(-50%) perspective(1000px) rotateY(-5deg) rotateX(0deg) scale(1.05);
+        }
+
+        @keyframes phoneFloat {
+            0%, 100% { 
+                transform: translateY(-50%) perspective(1000px) rotateY(-15deg) rotateX(5deg) translateZ(0);
+            }
+            50% { 
+                transform: translateY(-55%) perspective(1000px) rotateY(-10deg) rotateX(8deg) translateZ(30px);
+            }
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: var(--primary-green);
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1.5rem;
+            transform: translateZ(20px);
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) translateZ(30px);
+            width: 120px;
+            height: 25px;
+            background: #000;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .phone-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.6rem;
+            margin-top: 3rem;
+            margin-bottom: 2rem;
+            color: var(--white);
+            transform: translateZ(40px);
+            text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .service-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            transform-style: preserve-3d;
+        }
+
+        .service-item {
+            background: rgba(255,255,255,0.95);
+            color: var(--dark);
+            padding: 0.9rem;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transform: translateZ(20px);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .service-item:nth-child(even) {
+            background: rgba(255,255,255,0.85);
+            transform: translateZ(10px);
+        }
+
+        .service-item:hover {
+            transform: translateZ(50px) scale(1.05) rotateX(5deg);
+            background: var(--accent-gold);
+            color: var(--white);
+            box-shadow: 0 15px 30px rgba(212, 165, 116, 0.4);
+        }
+
+        /* Social Demo Section */
+        .social-demo-section {
+            padding: 8rem 5%;
+            background: linear-gradient(to bottom, var(--dark), #000);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+            transform-style: preserve-3d;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            transform: translateZ(30px);
+        }
+
+        .section-header p {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.1rem;
+        }
+
+        .social-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            transform-style: preserve-3d;
+        }
+
+        /* Instagram Style Card */
+        .instagram-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            transform: perspective(1000px) rotateY(5deg) rotateX(5deg);
+            transition: all 0.5s ease;
+            transform-style: preserve-3d;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .instagram-card:hover {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateZ(50px) scale(1.02);
+            box-shadow: 0 35px 70px rgba(228, 64, 95, 0.3);
+        }
+
+        .insta-header {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: #fff;
+            border-bottom: 1px solid #efefef;
+        }
+
+        .insta-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            padding: 2px;
+            margin-right: 0.8rem;
+        }
+
+        .insta-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid white;
+            object-fit: cover;
+        }
+
+        .insta-user-info h4 {
+            color: #262626;
+            font-size: 0.9rem;
+            margin-bottom: 0.1rem;
+        }
+
+        .insta-user-info p {
+            color: #8e8e8e;
+            font-size: 0.75rem;
+        }
+
+        .insta-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--primary-green), var(--light-green));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .insta-image::before {
+            content: 'TheSocialSync';
+            font-family: 'Playfair Display', serif;
+            color: rgba(255,255,255,0.2);
+            font-size: 2rem;
+            position: absolute;
+            transform: rotate(-15deg);
+        }
+
+        .insta-actions {
+            display: flex;
+            padding: 0.8rem 1rem;
+            gap: 1rem;
+            background: #fff;
+        }
+
+        .insta-action-btn {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+            color: #262626;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .insta-action-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .insta-action-btn.like:hover {
+            color: #ed4956;
+        }
+
+        .insta-caption {
+            padding: 0 1rem 1rem;
+            background: #fff;
+            color: #262626;
+            font-size: 0.9rem;
+        }
+
+        .insta-caption strong {
+            font-weight: 600;
+        }
+
+        /* TikTok Style Card */
+        .tiktok-card {
+            background: #000;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
+            transition: all 0.5s ease;
+            transform-style: preserve-3d;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .tiktok-card:hover {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg) translateZ(50px) scale(1.02);
+            box-shadow: 0 35px 70px rgba(0, 242, 234, 0.2);
+        }
+
+        .tiktok-video {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .tiktok-video::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 50px,
+                rgba(0, 242, 234, 0.03) 50px,
+                rgba(0, 242, 234, 0.03) 100px
+            );
+            animation: scanline 8s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        .tiktok-content-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem 1rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: white;
+        }
+
+        .tiktok-username {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .tiktok-sound {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tiktok-sidebar {
+            position: absolute;
+            right: 1rem;
+            bottom: 5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .tiktok-action {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            font-size: 0.75rem;
+            gap: 0.3rem;
+        }
+
+        .tiktok-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .tiktok-action:hover .tiktok-icon {
+            background: var(--tiktok);
+            transform: scale(1.1);
+        }
+
+        /* Services Section with 3D Cards */
+        .services-section {
+            padding: 8rem 5%;
+            background: linear-gradient(to bottom, var(--primary-green), var(--dark));
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            transform-style: preserve-3d;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transform: perspective(1000px) rotateX(0) rotateY(0);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            transform: translateZ(-10px);
+        }
+
+        .service-card:hover {
+            transform: perspective(1000px) rotateX(5deg) rotateY(5deg) translateZ(30px);
+            border-color: var(--accent-gold);
+            box-shadow: 
+                0 25px 50px rgba(0,0,0,0.4),
+                0 0 30px rgba(212, 165, 116, 0.2);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-gold);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            transform: translateZ(30px);
+            box-shadow: 0 10px 20px rgba(212, 165, 116, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover .service-icon {
+            transform: translateZ(50px) scale(1.1) rotateY(360deg);
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            transform: translateZ(20px);
+        }
+
+        .service-card p {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+            transform: translateZ(10px);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 8rem 5%;
+            display: flex;
+            align-items: center;
+            gap: 5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            transform-style: preserve-3d;
+        }
+
+        .about-image {
+            flex: 1;
+            position: relative;
+            transform: perspective(1000px) rotateY(5deg);
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover {
+            transform: perspective(1000px) rotateY(0deg) translateZ(30px);
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+        }
+
+        .about-content {
+            flex: 1;
+            transform: translateZ(20px);
+        }
+
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content .highlight {
+            color: var(--accent-gold);
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        .about-content p {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Contact Section with WhatsApp */
+        .contact-section {
+            padding: 8rem 5%;
+            background: var(--dark);
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            transform-style: preserve-3d;
+        }
+
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            transform: translateZ(30px);
+        }
+
+        .contact-info > p {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 3rem;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent-gold);
+            transform: translateX(10px) translateZ(20px) rotateY(5deg);
+            background: rgba(212, 165, 116, 0.1);
+        }
+
+        .contact-item.whatsapp:hover {
+            border-color: var(--whatsapp);
+            background: rgba(37, 211, 102, 0.1);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.2);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            transition: all 0.3s;
+            transform: translateZ(10px);
+        }
+
+        .contact-item.whatsapp .contact-icon {
+            background: var(--whatsapp);
+        }
+
+        .contact-item:hover .contact-icon {
+            transform: translateZ(30px) scale(1.1) rotateY(360deg);
+        }
+
+        .contact-text h4 {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 0.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-text p, .contact-text span {
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            padding: 1rem 2rem;
+            background: var(--whatsapp);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-5px) translateZ(20px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(37, 211, 102, 0.4);
+        }
+
+        .contact-form {
+            background: rgba(255,255,255,0.03);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.5s;
+        }
+
+        .contact-form:hover {
+            transform: perspective(1000px) rotateY(0deg) translateZ(20px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            color: var(--white);
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            background: rgba(255,255,255,0.1);
+            transform: translateZ(10px);
+            box-shadow: 0 5px 15px rgba(212, 165, 116, 0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--accent-gold);
+            color: var(--dark);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            transform-style: preserve-3d;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px) translateZ(10px);
+            box-shadow: 0 15px 30px rgba(212, 165, 116, 0.4);
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--whatsapp);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            50% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) translateZ(30px) rotateY(360deg);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background: #0a1f12;
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            transform-style: preserve-3d;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            transform: translateZ(20px);
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--accent-gold);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+            transform: translateY(-3px) translateZ(10px);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s;
+            transform-style: preserve-3d;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px) translateZ(20px) rotateY(360deg);
+            border-color: transparent;
+        }
+
+        .social-links a.instagram:hover {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+
+        .social-links a.tiktok:hover {
+            background: #000;
+            color: var(--tiktok);
+            border-color: var(--tiktok);
+        }
+
+        .social-links a.whatsapp:hover {
+            background: var(--whatsapp);
+        }
+
+        .copyright {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .phone-mockup {
+                display: none;
+            }
+            
+            .about-section {
+                flex-direction: column;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .social-showcase {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: var(--dark);
+                flex-direction: column;
+                padding: 6rem 2rem;
+                transition: right 0.3s ease;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .instagram-card, .tiktok-card {
+                transform: none;
+            }
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px) translateZ(-100px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) translateZ(0);
+        }
+
+        /* 3D Tilt Effect Container */
+        .tilt-container {
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+        }
+
+        /* SVG Icon Styles */
+        .icon-svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .icon-svg-small {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .icon-svg-large {
+            width: 28px;
+            height: 28px;
+            fill: currentColor;
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D Animated Background -->
+    <div class="bg-3d">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">The<span>Social</span>Sync</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#demo">Portfolio</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="mobile-menu" id="mobileMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>
+                Social Media
+                <span class="script">Manager</span>
+            </h1>
+            <p class="hero-subtitle">
+                Elevating your brand's digital presence with strategic content creation, 
+                management, and analytics that drive real results.
+            </p>
+            <a href="#contact" class="cta-button">Get Started</a>
+        </div>
+
+        <!-- 3D Phone Mockup -->
+        <div class="phone-mockup" id="phone3d">
+            <div class="phone-screen">
+                <div class="phone-notch"></div>
+                <h3>My services</h3>
+                <div class="service-list">
+                    <div class="service-item">Content Creation & Strategy</div>
+                    <div class="service-item">Social Media Management</div>
+                    <div class="service-item">Brand Launch Packages</div>
+                    <div class="service-item">Page Revamp</div>
+                    <div class="service-item">Analytic Report</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Demo Section -->
+    <section class="social-demo-section" id="demo">
+        <div class="section-header reveal">
+            <h2>Our Work in Action</h2>
+            <p>See how we transform brands on social platforms</p>
+        </div>
+        
+        <div class="social-showcase">
+            <!-- Instagram Style Card -->
+            <div class="instagram-card reveal">
+                <div class="insta-header">
+                    <div class="insta-avatar">
+                        <img src="ceo.jpeg" alt="Profile">
+                    </div>
+                    <div class="insta-user-info">
+                        <h4>thesocialsync</h4>
+                        <p>Original Audio</p>
+                    </div>
+                </div>
+                <div class="insta-image">
+                    <div style="text-align: center; color: white; z-index: 1;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">✦</div>
+                        <div style="font-family: 'Playfair Display', serif; font-size: 1.5rem;">Brand Strategy</div>
+                        <div style="font-size: 0.9rem; opacity: 0.8; margin-top: 0.5rem;">Creating visual stories</div>
+                    </div>
+                </div>
+                <div class="insta-actions">
+                    <button class="insta-action-btn like">
+                        <!-- Heart Icon -->
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                    </button>
+                    <button class="insta-action-btn">
+                        <!-- Comment Icon -->
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                        </svg>
+                    </button>
+                    <button class="insta-action-btn">
+                        <!-- Share Icon -->
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                    <button class="insta-action-btn" style="margin-left: auto;">
+                        <!-- Bookmark Icon -->
+                        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div class="insta-caption">
+                    <strong>thesocialsync</strong> Transforming brands into digital experiences. 
+                    Swipe to see our latest campaign results! 🚀 <span style="color: #00376b;">#SocialMedia #BrandStrategy</span>
+                </div>
+            </div>
+
+            <!-- TikTok Style Card -->
+            <div class="tiktok-card reveal">
+                <div class="tiktok-video">
+                    <div style="text-align: center; color: white; z-index: 1;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem; animation: pulse 2s infinite;">
+                            <!-- Play Icon -->
+                            <svg width="60" height="60" viewBox="0 0 24 24" fill="white" style="filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                        </div>
+                        <div style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 0.5rem;">Viral Content</div>
+                        <div style="font-size: 1rem; opacity: 0.9;">2.5M views • 48h ago</div>
+                    </div>
+                    
+                    <div class="tiktok-sidebar">
+                        <div class="tiktok-action">
+                            <div class="tiktok-icon">
+                                <!-- Profile Icon -->
+                                <svg class="icon-svg-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </div>
+                            <span>Profile</span>
+                        </div>
+                        <div class="tiktok-action">
+                            <div class="tiktok-icon">
+                                <!-- Heart Icon -->
+                                <svg class="icon-svg-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                </svg>
+                            </div>
+                            <span>45.2K</span>
+                        </div>
+                        <div class="tiktok-action">
+                            <div class="tiktok-icon">
+                                <!-- Comment Icon -->
+                                <svg class="icon-svg-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                                </svg>
+                            </div>
+                            <span>1,203</span>
+                        </div>
+                        <div class="tiktok-action">
+                            <div class="tiktok-icon">
+                                <!-- Share Icon -->
+                                <svg class="icon-svg-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </div>
+                            <span>Share</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tiktok-content-overlay">
+                        <div class="tiktok-username">@thesocialsync</div>
+                        <div class="tiktok-caption" style="margin-bottom: 0.5rem;">
+                            How we grew this brand to 100K in 30 days 📈✨
+                        </div>
+                        <div class="tiktok-sound">
+                            <!-- Music Note Icon -->
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 18V5l12-2v13"></path>
+                                <circle cx="6" cy="18" r="3"></circle>
+                                <circle cx="18" cy="16" r="3"></circle>
+                            </svg>
+                            <span>original sound - TheSocialSync</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="section-header reveal">
+            <h2>What We Offer</h2>
+            <p>Comprehensive solutions to grow your digital presence</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card reveal tilt-container">
+                <div class="service-icon">✦</div>
+                <h3>Content Creation & Strategy</h3>
+                <p>Strategic content planning and creation that resonates with your target audience, builds engagement, and establishes your brand authority.</p>
+            </div>
+            <div class="service-card reveal tilt-container">
+                <div class="service-icon">⚡</div>
+                <h3>Social Media Management</h3>
+                <p>End-to-end management of your social platforms including scheduling, community management, and real-time engagement optimization.</p>
+            </div>
+            <div class="service-card reveal tilt-container">
+                <div class="service-icon">★</div>
+                <h3>Brand Launch Packages</h3>
+                <p>Complete brand launches that make noise. From visual identity to launch campaigns, we ensure your brand enters the market with impact.</p>
+            </div>
+            <div class="service-card reveal tilt-container">
+                <div class="service-icon">◈</div>
+                <h3>Page Revamp</h3>
+                <p>Transform your existing social media presence with modern aesthetics, optimized bios, and strategic content restructuring.</p>
+            </div>
+            <div class="service-card reveal tilt-container">
+                <div class="service-icon">◎</div>
+                <h3>Analytic Report</h3>
+                <p>Data-driven insights and comprehensive reports that track performance, identify trends, and guide strategic decisions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-image reveal">
+            <img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=800&auto=format&fit=crop&q=80" alt="Professional working on social media strategy">
+        </div>
+        <div class="about-content reveal">
+            <h2>Your Brand Deserves <span class="highlight">Attention</span></h2>
+            <p>
+                At TheSocialSync, we believe every brand has a unique story waiting to be told. 
+                Founded by Adesanya Cassandra M., we specialize in creating authentic connections 
+                between brands and their audiences.
+            </p>
+            <p>
+                With a keen eye for aesthetics and a data-driven approach, we transform social 
+                media from a mere presence into a powerful growth engine for your business.
+            </p>
+            <a href="https://wa.me/2349077538148" target="_blank" class="whatsapp-btn">
+                <!-- WhatsApp Icon -->
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                </svg>
+                <span>Chat on WhatsApp</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+            <div class="contact-info reveal">
+                <h2>Let's Connect</h2>
+                <p>Ready to elevate your social media presence? Get in touch.</p>
+                
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <!-- User Icon -->
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Name</h4>
+                            <span>Adesanya Cassandra M.</span>
+                        </div>
+                    </div>
+                    
+                    <a href="tel:09077538148" class="contact-item">
+                        <div class="contact-icon">
+                            <!-- Phone Icon -->
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Phone</h4>
+                            <span>09077538148</span>
+                        </div>
+                    </a>
+                    
+                    <a href="https://wa.me/2349077538148" target="_blank" class="contact-item whatsapp">
+                        <div class="contact-icon">
+                            <!-- WhatsApp Icon -->
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                            </svg>
+                        </div>
+                        <div class="contact-text">
+                            <h4>WhatsApp</h4>
+                            <span>+234 907 753 8148</span>
+                        </div>
+                    </a>
+                    
+                    <a href="mailto:thesocialsync69@gmail.com" class="contact-item">
+                        <div class="contact-icon">
+                            <!-- Mail Icon -->
+                            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Email</h4>
+                            <span>thesocialsync69@gmail.com</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-form reveal">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service Interested In</label>
+                        <input type="text" id="service" name="service" placeholder="e.g., Brand Launch Package">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/2349077538148" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+        <!-- WhatsApp Icon -->
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="white">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">The<span>Social</span>Sync</div>
+            <ul class="footer-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#demo">Portfolio</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="social-links">
+                <a href="https://instagram.com/thesocialsync" target="_blank" class="instagram" title="Instagram">
+                    <!-- Instagram Icon -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" fill="none" stroke="currentColor" stroke-width="2"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+                    </svg>
+                </a>
+                <a href="https://tiktok.com/@thesocialsync" target="_blank" class="tiktok" title="TikTok">
+                    <!-- TikTok Icon -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                    </svg>
+                </a>
+                <a href="https://wa.me/2349077538148" target="_blank" class="whatsapp" title="WhatsApp">
+                    <!-- WhatsApp Icon -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                    </svg>
+                </a>
+            </div>
+            <p class="copyright">&copy; 2024 TheSocialSync. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect with 3D
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        // 3D Tilt Effect for Cards
+        document.querySelectorAll('.tilt-container, .instagram-card, .tiktok-card, .service-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(30px) scale(1.02)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // Phone 3D Mouse Follow
+        const phone = document.getElementById('phone3d');
+        document.addEventListener('mousemove', (e) => {
+            if (phone && window.innerWidth > 1024) {
+                const x = (window.innerWidth / 2 - e.pageX) / 50;
+                const y = (window.innerHeight / 2 - e.pageY) / 50;
+                
+                phone.style.transform = `translateY(-50%) perspective(1000px) rotateY(${-15 + x}deg) rotateX(${5 + y}deg)`;
+            }
+        });
+
+        // Form submission with 3D effect
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const form = e.target;
+            const btn = form.querySelector('.submit-btn');
+            const originalText = btn.textContent;
+            
+            btn.textContent = 'Sending...';
+            btn.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                btn.textContent = 'Message Sent!';
+                btn.style.background = '#25D366';
+                btn.style.transform = 'scale(1.1) translateZ(20px)';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                    btn.style.transform = '';
+                    form.reset();
+                }, 2000);
+            }, 1500);
+        });
+
+        // Service items 3D effect
+        document.querySelectorAll('.service-item').forEach((item, index) => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = `translateZ(60px) scale(1.08) rotateX(${(index % 2 === 0 ? 5 : -5)}deg)`;
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
+        });
+
+        // Parallax for floating shapes
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const shapes = document.querySelectorAll('.floating-shape');
+            
+            shapes.forEach((shape, index) => {
+                const speed = 0.5 + (index * 0.2);
+                shape.style.transform = `translateY(${scrolled * speed}px) rotate(${scrolled * 0.1}deg)`;
+            });
+        });
+
+        // Instagram card like animation
+        document.querySelector('.insta-action-btn.like').addEventListener('click', function() {
+            this.style.transform = 'scale(1.4)';
+            const svg = this.querySelector('svg');
+            svg.style.fill = '#ed4956';
+            svg.style.stroke = '#ed4956';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 200);
+        });
+    </script>
+</body>
+</html>
